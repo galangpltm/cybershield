@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dark Cyber Shield</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Share Tech Mono', monospace;
+background:black;
+overflow:hidden;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#00ff88;
+}
+
+/* MATRIX BACKGROUND */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* APP */
+
+.app{
+position:relative;
+z-index:2;
+width:95%;
+max-width:420px;
+background:rgba(0,0,0,0.75);
+border:1px solid #00ff88;
+border-radius:25px;
+padding:25px;
+box-shadow:
+0 0 10px #00ff88,
+0 0 30px rgba(0,255,136,0.4);
+
+backdrop-filter:blur(10px);
+}
+
+/* LOGO */
+
+.logo{
+width:100px;
+height:100px;
+margin:auto;
+border-radius:20px;
+background:#001b12;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+margin-bottom:20px;
+
+border:1px solid #00ff88;
+
+box-shadow:
+0 0 20px #00ff88,
+inset 0 0 20px rgba(0,255,136,0.3);
+
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* TITLE */
+
+h1{
+text-align:center;
+font-size:38px;
+letter-spacing:4px;
+margin-bottom:10px;
+color:#00ff88;
+
+text-shadow:
+0 0 5px #00ff88,
+0 0 10px #00ff88,
+0 0 20px #00ff88;
+}
+
+.sub{
+text-align:center;
+font-size:13px;
+margin-bottom:15px;
+color:#00ffaa;
+}
+
+/* TYPING */
+
+.typing{
+height:20px;
+text-align:center;
+margin-bottom:25px;
+color:#00ff88;
+font-size:12px;
+letter-spacing:2px;
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:18px;
+background:#001b12;
+border:1px solid #00ff88;
+border-radius:15px;
+outline:none;
+color:#00ff88;
+font-size:14px;
+margin-bottom:18px;
+
+box-shadow:
+inset 0 0 10px rgba(0,255,136,0.2);
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:15px;
+
+background:#00ff88;
+color:black;
+
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+transition:0.3s;
+
+box-shadow:
+0 0 10px #00ff88,
+0 0 25px rgba(0,255,136,0.5);
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+background:#00ffaa;
+
+box-shadow:
+0 0 20px #00ffaa,
+0 0 40px rgba(0,255,170,0.7);
+
+}
+
+/* RESULT */
+
+.result{
+
+margin-top:25px;
+
+background:#001b12;
+
+padding:20px;
+
+border-radius:20px;
+
+border:1px solid #00ff88;
+}
+
+.status{
+
+text-align:center;
+font-size:32px;
+margin-bottom:15px;
+font-weight:bold;
+
+text-shadow:0 0 10px #00ff88;
+}
+
+/* BAR */
+
+.scan{
+width:100%;
+height:16px;
+background:#022c22;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:12px;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:#00ff88;
+
+box-shadow:0 0 20px #00ff88;
+
+transition:0.5s;
+}
+
+.risk{
+text-align:center;
+font-size:13px;
+margin-bottom:15px;
+color:#00ffaa;
+}
+
+.desc{
+text-align:center;
+line-height:1.7;
+font-size:13px;
+color:#d1fae5;
+}
+
+/* CARDS */
+
+.cyber{
+margin-top:20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.card{
+background:#001b12;
+padding:15px;
+border-radius:15px;
+text-align:center;
+font-size:12px;
+
+border:1px solid #00ff88;
+
+box-shadow:0 0 10px rgba(0,255,136,0.2);
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+margin-top:20px;
+font-size:11px;
+color:#00ffaa;
+}
+
+/* GLITCH */
+
+.glitch{
+
+animation:glitch 1s infinite;
+
+}
+
+@keyframes glitch{
+
+0%{
+transform:translate(0);
+}
+
+20%{
+transform:translate(-2px,2px);
+}
+
+40%{
+transform:translate(2px,-2px);
+}
+
+60%{
+transform:translate(-2px,-1px);
+}
+
+80%{
+transform:translate(2px,1px);
+}
+
+100%{
+transform:translate(0);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MATRIX -->
+
+<canvas id="matrix"></canvas>
+
+<div class="app">
+
+<div class="logo glitch">☠</div>
+
+<h1 class="glitch">HCJKER</h1>
+
+<div class="sub">
+ANTI PHISHING SECURITY SYSTEM
+</div>
+
+<div class="typing" id="typing"></div>
+
+<input type="text" id="url"
+placeholder="ENTER TARGET URL">
+
+<button onclick="scanLink()">
+START SCAN
+</button>
+
+<div class="result">
+
+<div class="status" id="status">
+READY
+</div>
+
+<div class="scan">
+<div class="fill" id="fill"></div>
+</div>
+
+<div class="risk" id="risk">
+0% THREAT DETECTION
+</div>
+
+<div class="desc" id="desc">
+Waiting for target input...
+</div>
+
+</div>
+
+<div class="cyber">
+
+<div class="card">
+⚡ LIVE SCAN
+</div>
+
+<div class="card">
+🔒 FIREWALL
+</div>
+
+<div class="card">
+🧠 AI DETECTOR
+</div>
+
+<div class="card">
+📡 SECURE SYSTEM
+</div>
+
+</div>
+
+<div class="footer">
+HCJKER SECURITY ACTIVE
+</div>
+
+</div>
+
+<script>
+
+/* MATRIX EFFECT */
+
+const canvas = document.getElementById("matrix");
+
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01";
+
+const fontSize = 14;
+
+const columns = canvas.width/fontSize;
+
+const drops = [];
+
+for(let x=0;x<columns;x++){
+drops[x]=1;
+}
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff88";
+
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+/* TYPING EFFECT */
+
+const words=[
+
+"> Initializing Security System...",
+"> Connecting Firewall...",
+"> AI Detection Activated...",
+"> Monitoring Cyber Threats...",
+"> Protecting Your Device..."
+
+];
+
+let wordIndex=0;
+let charIndex=0;
+
+function type(){
+
+const typing=document.getElementById("typing");
+
+if(charIndex < words[wordIndex].length){
+
+typing.innerHTML += words[wordIndex].charAt(charIndex);
+
+charIndex++;
+
+setTimeout(type,70);
+
+}
+else{
+
+setTimeout(erase,1500);
+
+}
+
+}
+
+function erase(){
+
+const typing=document.getElementById("typing");
+
+if(charIndex>0){
+
+typing.innerHTML =
+words[wordIndex].substring(0,charIndex-1);
+
+charIndex--;
+
+setTimeout(erase,40);
+
+}
+else{
+
+wordIndex++;
+
+if(wordIndex>=words.length){
+wordIndex=0;
+}
+
+setTimeout(type,300);
+
+}
+
+}
+
+type();
+
+/* SCANNER */
+
+function scanLink(){
+
+const url=document.getElementById('url').value.toLowerCase();
+
+const status=document.getElementById('status');
+
+const fill=document.getElementById('fill');
+
+const risk=document.getElementById('risk');
+
+const desc=document.getElementById('desc');
+
+let score=0;
+
+const kata=[
+'login',
+'verify',
+'bonus',
+'gift',
+'wallet',
+'crypto',
+'banking',
+'claim'
+];
+
+if(url.includes('@')) score+=25;
+
+if(url.includes('http://')) score+=20;
+
+if(url.includes('-')) score+=10;
+
+const ip=/(\d{1,3}\.){3}\d{1,3}/;
+
+if(ip.test(url)){
+score+=30;
+}
+
+kata.forEach(k=>{
+
+if(url.includes(k)){
+score+=10;
+}
+
+});
+
+if(score>100){
+score=100;
+}
+
+fill.style.width=score+'%';
+
+risk.innerHTML=
+score+'% THREAT DETECTION';
+
+if(score>=60){
+
+status.innerHTML='THREAT';
+
+status.style.color='red';
+
+fill.style.background='red';
+
+fill.style.boxShadow='0 0 20px red';
+
+desc.innerHTML=
+'Malicious phishing website detected.';
+
+}
+else if(score>=30){
+
+status.innerHTML='WARNING';
+
+status.style.color='orange';
+
+fill.style.background='orange';
+
+fill.style.boxShadow='0 0 20px orange';
+
+desc.innerHTML=
+'Suspicious website behavior detected.';
+
+}
+else{
+
+status.innerHTML='SECURE';
+
+status.style.color='#00ff88';
+
+fill.style.background='#00ff88';
+
+fill.style.boxShadow='0 0 20px #00ff88';
+
+desc.innerHTML=
+'Website appears secure and protected.';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
